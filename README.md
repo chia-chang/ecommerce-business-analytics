@@ -226,7 +226,7 @@ LIMIT 5;
 
 ### Request from Marketing
 
-We ran a discount campaign on electronics July 15-21. Did it work?
+We ran a discount campaign on electronics July 15–21. Did it work? (A hypothetical campaign, tested on real July 2018 orders.)
 
 ### What do they want to know?
 
@@ -286,14 +286,49 @@ ORDER BY
 
 ### Key Findings
 
-- Orders jumped from 86 to 130 during the campaign, and even hit 144 after the campaign ended.
-- Revenue go from $8.6K to $20.9K post-campaign (more than doubled).
+- Orders jumped from 86 to 130 during the campaign, and hit 144 the week after.
+- Revenue went from $8.6K to $20.9K post-campaign (more than doubled).
 - Discounts lowered the average item price, but revenue and order counts still went up.
+
+### Checking against a comparison group
+
+A before/after comparison alone can't tell the campaign apart from a site-wide trend, so I ran the same three weeks for every other category:
+
+```sql
+-- Same three weeks, two groups: electronics vs. every other category
+SELECT
+    CASE WHEN p.product_category_name IN
+              ('eletronicos', 'informatica_acessorios', 'pcs', 'tablets_impressao_imagem')
+         THEN 'Electronics' ELSE 'Everything else' END       AS category_group,
+    CASE
+        WHEN DATE(o.order_purchase_timestamp) <= '2018-07-14' THEN '1 week before'
+        WHEN DATE(o.order_purchase_timestamp) <= '2018-07-21' THEN '2 campaign week'
+        ELSE '3 week after'
+    END                                                       AS period,
+    COUNT(DISTINCT o.order_id)                                AS orders
+FROM orders o
+JOIN order_items oi ON o.order_id   = oi.order_id
+JOIN products p     ON oi.product_id = p.product_id
+WHERE o.order_status = 'delivered'
+  AND DATE(o.order_purchase_timestamp) BETWEEN '2018-07-08' AND '2018-07-28'
+GROUP BY category_group, period
+ORDER BY category_group, period;
+```
+
+| Group | Week before | Campaign week | Week after | Campaign vs before |
+|---|---|---|---|---|
+| Electronics | 86 | 130 | 144 | +51% |
+| Everything else | 856 | 1,454 | 1,497 | +70% |
+
+- Every other category grew even faster over the same weeks. The week before was a dip for the whole site, not a normal baseline.
+- Electronics' share of orders didn't rise: about 9% before, 8% during, 9% after.
+- So the data can't credit the campaign with the increase. The simple before/after would have said it worked.
 
 ### Recommendations
 
-- Try similar short-term discount campaigns as they're effective for boosting both orders and revenue.
-- Dig into why post-campaign numbers spiked. Were those returning buyers, or new ones? The answer points in pretty different directions strategically.
+- Before the next campaign, keep a comparison group: a similar category, or a region without the discount, so the effect can be separated from the site-wide trend.
+- Compare against several normal weeks, not one, before calling a week the baseline.
+- Check whether the week-after orders came from new or returning buyers before planning a follow-up.
 
 ## Summary
 

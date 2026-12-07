@@ -110,3 +110,23 @@ ORDER BY
         WHEN 'Campaign week' THEN 2
         WHEN 'Post-campaign' THEN 3
     END;
+------------------------------------------------------------
+-- Scenario 5b: Comparison group. Did other categories grow too?
+-- Same three weeks, two groups: electronics vs. every other category
+SELECT
+    CASE WHEN p.product_category_name IN
+              ('eletronicos', 'informatica_acessorios', 'pcs', 'tablets_impressao_imagem')
+         THEN 'Electronics' ELSE 'Everything else' END       AS category_group,
+    CASE
+        WHEN DATE(o.order_purchase_timestamp) <= '2018-07-14' THEN '1 week before'
+        WHEN DATE(o.order_purchase_timestamp) <= '2018-07-21' THEN '2 campaign week'
+        ELSE '3 week after'
+    END                                                       AS period,
+    COUNT(DISTINCT o.order_id)                                AS orders
+FROM orders o
+JOIN order_items oi ON o.order_id   = oi.order_id
+JOIN products p     ON oi.product_id = p.product_id
+WHERE o.order_status = 'delivered'
+  AND DATE(o.order_purchase_timestamp) BETWEEN '2018-07-08' AND '2018-07-28'
+GROUP BY category_group, period
+ORDER BY category_group, period;
