@@ -54,7 +54,7 @@ ORDER BY avg_delivery_days ASC -- Fastest first
 LIMIT 20;
 ```
 <p align="center">
-  <img src="https://github.com/chia-chang/sql-business-analytics/raw/main/outputs/1_Seller_Delivery_Performance.png" width="780"/>
+  <img src="https://github.com/chia-chang/ecommerce-business-analytics/raw/main/outputs/1_Seller_Delivery_Performance.png" width="780"/>
 </p>
 
 In production, I'd consider adding an index on `order_purchase_timestamp` and `order_status` to avoid full table scans at scale.
@@ -119,7 +119,7 @@ HAVING total_orders>200
 ORDER BY late_pct DESC;
 ```
 <p align="center">
-  <img src="https://github.com/chia-chang/sql-business-analytics/raw/main/outputs/2_Late_Delivery_Analysis.png" width="715"/>
+  <img src="https://github.com/chia-chang/ecommerce-business-analytics/raw/main/outputs/2_Late_Delivery_Analysis.png" width="715"/>
 </p>
 
 ### Key Findings
@@ -171,7 +171,7 @@ ORDER BY total_spend DESC
 LIMIT 10;
 ```
 <p align="center">
-  <img src="https://github.com/chia-chang/sql-business-analytics/raw/main/outputs/3_Top_High-Value_Customers.png" width="888"/>
+  <img src="https://github.com/chia-chang/ecommerce-business-analytics/raw/main/outputs/3_Top_High-Value_Customers.png" width="888"/>
 </p>
 
 ### Key Findings
@@ -209,7 +209,7 @@ ORDER BY total_revenue DESC
 LIMIT 5;
 ```
 <p align="center">
-  <img src="https://github.com/chia-chang/sql-business-analytics/raw/main/outputs/4_City_Sales_Rankings.png" width="395"/>
+  <img src="https://github.com/chia-chang/ecommerce-business-analytics/raw/main/outputs/4_City_Sales_Rankings.png" width="395"/>
 </p>
 
 ### Key Findings
@@ -281,7 +281,7 @@ ORDER BY
     END;
 ```
 <p align="center">
-  <img src="https://github.com/chia-chang/sql-business-analytics/raw/main/outputs/5_Discount_Campaign_Impact.png" width="800"/>
+  <img src="https://github.com/chia-chang/ecommerce-business-analytics/raw/main/outputs/5_Discount_Campaign_Impact.png" width="800"/>
 </p>
 
 ### Key Findings
