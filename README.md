@@ -7,6 +7,8 @@ This project shows how I solve real-world business problems, with a focus on del
 **Data**: [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce/data)   
 **Tools**: SQL (SQLite)
 
+→ [Full write-up on my portfolio](https://chia-chang.github.io/#/ecom)
+
 ## My approach
 When deciding how much data to pull or how detailed to make my analysis, I try to keep the big picture in mind, not just the specific question that's asked.
 ### Here's how I decide what to give:
